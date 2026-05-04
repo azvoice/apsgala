@@ -1,0 +1,1100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>APS Phoenix 2026 — Gala · Graduación · Becas</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600&family=Italiana&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --ocean-deep: #04132e;
+  --ocean-mid: #0a2a5e;
+  --ocean-glow: #1d4ea3;
+  --foam: #eef4ff;
+  --pearl: #f7f1e1;
+  --gold: #d4a64a;
+  --gold-bright: #f0c75e;
+  --gold-deep: #8a6a1f;
+  --ink: #03081a;
+  --soft-white: #fbf8ef;
+  --quote-cream: #f5ecd4;
+  --bronze: #c87a3a;
+  --plata: #6b6b73;
+  --oro: #e0a82e;
+  --platino: #c9c9d1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html, body {
+  background: #000;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--soft-white);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* === POSTER FRAME (24" wide × 36" tall portrait) === */
+.poster {
+  width: 24in;
+  height: 36in;
+  margin: 0 auto;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 90% 60% at 50% 0%,
+      var(--ocean-glow) 0%,
+      var(--ocean-mid) 30%,
+      var(--ocean-deep) 70%,
+      #02081c 100%);
+  color: var(--soft-white);
+  isolation: isolate;
+}
+
+/* Caustic light wash */
+.poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 18% 12%, rgba(212, 166, 74, 0.18), transparent 32%),
+    radial-gradient(circle at 82% 18%, rgba(240, 199, 94, 0.13), transparent 38%),
+    radial-gradient(circle at 50% 45%, rgba(29, 78, 163, 0.4), transparent 55%),
+    radial-gradient(circle at 15% 78%, rgba(212, 166, 74, 0.10), transparent 35%),
+    radial-gradient(circle at 85% 90%, rgba(29, 78, 163, 0.25), transparent 40%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Subtle film grain */
+.poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' /%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.18 0' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.4;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* === FLOATING BUBBLES === */
+.bubble {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px solid rgba(240, 199, 94, 0.30);
+  background: radial-gradient(circle at 30% 30%,
+    rgba(240, 199, 94, 0.07) 0%,
+    rgba(29, 78, 163, 0.04) 50%,
+    transparent 80%);
+  z-index: 3;
+  pointer-events: none;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  top: 18%; left: 22%;
+  width: 22%; height: 22%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.35);
+  filter: blur(2px);
+}
+.b1 { width: 0.9in; height: 0.9in; top: 2.4in;  left: 0.8in;  opacity: 0.55; }
+.b2 { width: 0.5in; height: 0.5in; top: 1.6in;  left: 22.2in; opacity: 0.7; }
+.b3 { width: 1.4in; height: 1.4in; top: 5.5in;  left: 21.5in; opacity: 0.4; }
+.b4 { width: 0.7in; height: 0.7in; top: 8.2in;  left: 0.6in;  opacity: 0.55; }
+.b5 { width: 0.35in; height: 0.35in; top: 4.0in; left: 22.5in; opacity: 0.8; }
+.b6 { width: 0.4in; height: 0.4in; top: 6.8in;  left: 1.2in;  opacity: 0.65; }
+.b7 { width: 0.6in; height: 0.6in; top: 17in;   left: 0.5in;  opacity: 0.5; }
+.b8 { width: 0.5in; height: 0.5in; top: 19in;   left: 22.5in; opacity: 0.55; }
+
+/* === CONTENT LAYER === */
+.content {
+  position: relative;
+  z-index: 5;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 0.9in 1.1in;
+}
+
+/* === TOP BAR === */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: 'Inter', sans-serif;
+  font-size: 18pt;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  color: var(--gold-bright);
+  text-transform: uppercase;
+  padding-bottom: 0.35in;
+  border-bottom: 1px solid rgba(212, 166, 74, 0.4);
+}
+.topbar .left { display: flex; align-items: center; gap: 0.28in; }
+.shield {
+  width: 0.85in;
+  height: 0.85in;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Italiana', serif;
+  font-size: 32pt;
+  color: var(--gold-bright);
+  background: rgba(0, 0, 0, 0.25);
+  letter-spacing: 0;
+}
+
+/* ===================================================== */
+/* SECTION 1 — APOSTOLIC QUOTE                            */
+/* ===================================================== */
+.quote-section {
+  margin-top: 0.4in;
+  padding: 0.45in 0.7in 0.5in;
+  background: linear-gradient(180deg,
+    rgba(245, 236, 212, 0.97) 0%,
+    rgba(247, 241, 225, 0.97) 100%);
+  border: 1px solid rgba(212, 166, 74, 0.6);
+  border-radius: 2px;
+  position: relative;
+  text-align: center;
+  color: var(--ink);
+  box-shadow:
+    inset 0 0 60px rgba(212, 166, 74, 0.12),
+    0 0.15in 0.5in rgba(0, 0, 0, 0.35);
+}
+/* corner accents */
+.quote-section::before,
+.quote-section::after,
+.quote-section .corner-tr,
+.quote-section .corner-bl {
+  content: '';
+  position: absolute;
+  width: 0.35in;
+  height: 0.35in;
+  border: 1.5px solid var(--gold-deep);
+}
+.quote-section::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.quote-section::after  { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+.quote-section .corner-tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+.quote-section .corner-bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+
+.quote-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 13pt;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  margin-bottom: 0.18in;
+}
+.quote-eyebrow-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.22in;
+  margin-bottom: 0.3in;
+}
+.quote-eyebrow-divider .line {
+  width: 1.6in;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-deep), transparent);
+}
+.quote-eyebrow-divider .star {
+  color: var(--gold-deep);
+  font-size: 12pt;
+}
+
+.quote-opening {
+  font-family: 'Italiana', serif;
+  font-size: 70pt;
+  color: #6e1f25;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  margin-bottom: 0.25in;
+  text-shadow: 0 0 30px rgba(212, 166, 74, 0.25);
+}
+
+.quote-body {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 22pt;
+  line-height: 1.35;
+  color: #1a1305;
+  max-width: 17in;
+  margin: 0 auto;
+}
+.quote-body p { margin-bottom: 0.14in; }
+
+.quote-emphatic {
+  font-family: 'Italiana', serif;
+  font-size: 32pt;
+  color: var(--ocean-deep);
+  letter-spacing: 0.04em;
+  margin: 0.25in 0 0.22in;
+  line-height: 1.05;
+}
+
+.quote-closing {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20pt;
+  line-height: 1.35;
+  color: #1a1305;
+  max-width: 16in;
+  margin: 0 auto;
+}
+
+.quote-attribution {
+  margin-top: 0.3in;
+  font-family: 'Italiana', serif;
+  letter-spacing: 0.04em;
+  color: var(--gold-deep);
+}
+.quote-attribution .by {
+  font-size: 14pt;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  display: block;
+  margin-bottom: 0.04in;
+  font-weight: 400;
+}
+.quote-attribution .name {
+  font-size: 22pt;
+  color: var(--ocean-deep);
+  letter-spacing: 0.06em;
+}
+.quote-attribution .date {
+  display: block;
+  margin-top: 0.06in;
+  font-size: 11pt;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--gold-deep);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* ===================================================== */
+/* SECTION 2 — GALA HERO                                  */
+/* ===================================================== */
+.gala-section {
+  margin-top: 0.4in;
+  text-align: center;
+}
+.gala-eyebrow {
+  font-family: 'Inter', sans-serif;
+  font-size: 13pt;
+  font-weight: 500;
+  letter-spacing: 0.5em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.gala-eyebrow-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25in;
+  margin-top: 0.14in;
+}
+.gala-eyebrow-divider .line {
+  width: 2.0in;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.gala-eyebrow-divider .star {
+  color: var(--gold);
+  font-size: 13pt;
+}
+
+.gala-title {
+  margin-top: 0.25in;
+  font-family: 'Italiana', serif;
+  line-height: 1.0;
+}
+.gala-title .row1 {
+  display: block;
+  font-size: 100pt;
+  background: linear-gradient(180deg,
+    var(--soft-white) 0%,
+    var(--soft-white) 55%,
+    rgba(251, 248, 239, 0.6) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 60px rgba(240, 199, 94, 0.15);
+}
+.gala-title .row2 {
+  display: block;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 300;
+  font-size: 60pt;
+  color: var(--gold-bright);
+  margin: 0.02in 0;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+.gala-title .row3 {
+  display: block;
+  font-size: 100pt;
+  line-height: 1.05;
+  background: linear-gradient(180deg,
+    var(--soft-white) 0%,
+    var(--soft-white) 55%,
+    rgba(251, 248, 239, 0.6) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gala-subtitle {
+  margin-top: 0.28in;
+  font-family: 'Inter', sans-serif;
+  font-size: 14pt;
+  font-weight: 300;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: rgba(251, 248, 239, 0.85);
+}
+.gala-subtitle-2 {
+  margin-top: 0.08in;
+  font-family: 'Italiana', serif;
+  font-size: 40pt;
+  color: var(--gold-bright);
+  letter-spacing: 0.04em;
+  line-height: 1.05;
+}
+
+/* === ORNAMENT === */
+.ornament {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.28in;
+  margin-top: 0.4in;
+}
+.ornament .line {
+  width: 3.5in;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold) 50%, transparent);
+}
+.ornament .diamond {
+  width: 0.18in;
+  height: 0.18in;
+  background: var(--gold-bright);
+  transform: rotate(45deg);
+  box-shadow:
+    0 0 12px rgba(240, 199, 94, 0.6),
+    0.32in 0 0 0 var(--gold),
+    -0.32in 0 0 0 var(--gold);
+}
+
+/* ===================================================== */
+/* SECTION 3 — TICKETS + BECADO                          */
+/* ===================================================== */
+.middle-row {
+  margin-top: 0.4in;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5in;
+}
+
+/* TICKETS PANEL (left) */
+.tickets-panel {
+  padding: 0.55in 0.55in;
+  background:
+    linear-gradient(135deg,
+      rgba(7, 22, 56, 0.75) 0%,
+      rgba(15, 41, 95, 0.65) 100%);
+  border: 1px solid rgba(212, 166, 74, 0.55);
+  border-radius: 4px;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25in;
+}
+.tickets-panel::before,
+.tickets-panel::after,
+.tickets-panel .ctr-tr,
+.tickets-panel .ctr-bl {
+  content: '';
+  position: absolute;
+  width: 0.3in;
+  height: 0.3in;
+  border: 1.5px solid var(--gold);
+}
+.tickets-panel::before { top: -1px; left: -1px; border-right: none; border-bottom: none; }
+.tickets-panel::after  { bottom: -1px; right: -1px; border-left: none; border-top: none; }
+.tickets-panel .ctr-tr { top: -1px; right: -1px; border-left: none; border-bottom: none; }
+.tickets-panel .ctr-bl { bottom: -1px; left: -1px; border-right: none; border-top: none; }
+
+.tickets-label {
+  font-family: 'Inter', sans-serif;
+  font-size: 13pt;
+  font-weight: 500;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+.tickets-heading {
+  font-family: 'Italiana', serif;
+  font-size: 50pt;
+  color: var(--soft-white);
+  line-height: 0.95;
+}
+.tickets-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.35in;
+  margin-top: 0.1in;
+}
+.tickets-url {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  font-size: 32pt;
+  color: var(--gold-bright);
+  letter-spacing: 0.01em;
+  display: inline-block;
+  border-bottom: 2px solid rgba(212, 166, 74, 0.55);
+  padding-bottom: 0.04in;
+}
+.tickets-helper {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 17pt;
+  color: rgba(251, 248, 239, 0.88);
+  line-height: 1.35;
+}
+.qr-card {
+  background: var(--soft-white);
+  padding: 0.22in 0.22in 0.16in;
+  border-radius: 2px;
+  text-align: center;
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 0.12in 0.3in rgba(0, 0, 0, 0.45);
+}
+.qr-card img {
+  width: 2.0in;
+  height: 2.0in;
+  display: block;
+  image-rendering: pixelated;
+}
+.qr-card .qr-label {
+  margin-top: 0.1in;
+  font-family: 'Inter', sans-serif;
+  font-size: 10pt;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ocean-deep);
+}
+
+/* BECADO PANEL (right) */
+.becado-panel {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  gap: 0.2in;
+}
+.becado-photo {
+  width: 100%;
+  height: 3.7in;
+  border: 2px solid var(--gold);
+  border-radius: 2px;
+  background-size: cover;
+  background-position: center 35%;
+  box-shadow: 0 0.15in 0.4in rgba(0, 0, 0, 0.45);
+  position: relative;
+}
+.becado-photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    transparent 0%,
+    transparent 50%,
+    rgba(4, 19, 46, 0.55) 100%);
+}
+.becado-caption {
+  font-family: 'Inter', sans-serif;
+  font-size: 11pt;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  text-align: center;
+}
+.becado-quote {
+  padding: 0.32in 0.4in;
+  background: rgba(7, 22, 56, 0.5);
+  border-left: 3px solid var(--gold);
+  border-radius: 2px;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 400;
+  font-size: 19pt;
+  line-height: 1.4;
+  color: rgba(251, 248, 239, 0.95);
+}
+.becado-quote .attr {
+  display: block;
+  margin-top: 0.15in;
+  font-style: normal;
+  font-family: 'Italiana', serif;
+  color: var(--gold-bright);
+  font-size: 16pt;
+  letter-spacing: 0.04em;
+}
+
+/* ===================================================== */
+/* SECTION 4 — PATROCINIO TIERS                           */
+/* ===================================================== */
+.patrocinio-section {
+  margin-top: 0.45in;
+}
+.section-banner {
+  background: linear-gradient(135deg,
+    rgba(29, 78, 163, 0.85) 0%,
+    rgba(15, 41, 95, 0.85) 100%);
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding: 0.18in 0.5in;
+  margin-bottom: 0.28in;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 0.4in;
+}
+.section-banner .heading {
+  font-family: 'Italiana', serif;
+  font-size: 32pt;
+  color: var(--gold-bright);
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.section-banner .sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 13pt;
+  color: rgba(251, 248, 239, 0.9);
+  line-height: 1.3;
+  text-align: right;
+  border-left: 1px solid rgba(212, 166, 74, 0.5);
+  padding-left: 0.4in;
+}
+.section-banner .icon {
+  font-family: 'Italiana', serif;
+  font-size: 28pt;
+  color: var(--gold);
+  line-height: 1;
+}
+
+/* tier columns */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.18in;
+}
+.tier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 0.55in; /* room for the pointed bottom */
+}
+.tier-header {
+  text-align: center;
+  padding: 0.18in 0.1in 0.16in;
+}
+.tier-header .name {
+  display: inline-block;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 14pt;
+  letter-spacing: 0.18em;
+  padding: 0.05in 0.3in;
+  border-radius: 2px;
+  margin-bottom: 0.08in;
+}
+.tier-header .price {
+  display: block;
+  font-family: 'Italiana', serif;
+  font-size: 30pt;
+  letter-spacing: 0.02em;
+  line-height: 1;
+}
+
+.tier-body {
+  flex: 1;
+  padding: 0.18in 0.2in 0.22in;
+  display: flex;
+  flex-direction: column;
+  gap: 0.11in;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 12pt;
+  line-height: 1.22;
+}
+
+/* Bottom point of the tier (pentagon arrow) */
+.tier-point {
+  position: absolute;
+  left: 0; right: 0;
+  bottom: 0;
+  height: 0.55in;
+  pointer-events: none;
+}
+.tier-point::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+
+.tier-feat {
+  display: grid;
+  grid-template-columns: 0.2in 1fr;
+  gap: 0.07in;
+  align-items: start;
+}
+.tier-feat .check {
+  width: 0.16in;
+  height: 0.16in;
+  border-radius: 50%;
+  background: white;
+  color: var(--gold-deep);
+  font-size: 10pt;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0.03in;
+  font-family: 'Inter', sans-serif;
+}
+.tier-feat .x {
+  background: rgba(255,255,255,0.85);
+  color: var(--ocean-deep);
+}
+.tier-feat .text {
+  color: var(--soft-white);
+  font-weight: 500;
+}
+.tier-feat.italic .text {
+  font-style: italic;
+  font-weight: 400;
+}
+.tier-feat .extra {
+  display: block;
+  margin-top: 0.03in;
+  font-size: 10pt;
+  font-style: italic;
+  font-weight: 600;
+}
+
+/* tier color variants */
+.tier.bronze .tier-header,
+.tier.bronze .tier-body,
+.tier.bronze .tier-point::before { background: linear-gradient(180deg, #d18548 0%, #b8703a 100%); }
+.tier.bronze .tier-header .name { background: var(--ink); color: var(--soft-white); }
+
+.tier.plata .tier-header,
+.tier.plata .tier-body,
+.tier.plata .tier-point::before { background: linear-gradient(180deg, #8a8a92 0%, #6b6b73 100%); }
+.tier.plata .tier-header .name { background: var(--ink); color: var(--soft-white); font-style: italic; }
+
+.tier.oro .tier-header,
+.tier.oro .tier-body,
+.tier.oro .tier-point::before { background: linear-gradient(180deg, #f0c54a 0%, #d4a230 100%); }
+.tier.oro .tier-header { color: var(--ink); }
+.tier.oro .tier-body .text { color: var(--ink); }
+.tier.oro .tier-body .check { background: var(--ink); color: var(--gold-bright); }
+.tier.oro .tier-body .check.x { background: rgba(0,0,0,0.7); color: white; }
+.tier.oro .tier-header .name { background: white; color: var(--ink); }
+
+.tier.platino .tier-header,
+.tier.platino .tier-body,
+.tier.platino .tier-point::before { background: linear-gradient(180deg, #e8e8ed 0%, #c9c9d1 100%); }
+.tier.platino .tier-header { color: var(--ink); }
+.tier.platino .tier-body .text { color: var(--ink); }
+.tier.platino .tier-body .check { background: var(--ink); color: white; }
+.tier.platino .tier-body .check.x { background: rgba(0,0,0,0.65); color: white; }
+.tier.platino .tier-header .name { background: white; color: var(--ink); }
+
+/* tier badge */
+.tier-badge {
+  position: absolute;
+  bottom: 0.05in;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--ocean-glow);
+  color: white;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 9pt;
+  letter-spacing: 0.15em;
+  padding: 0.05in 0.16in;
+  border-radius: 50px;
+  z-index: 3;
+  white-space: nowrap;
+  text-transform: uppercase;
+  border: 1.5px solid var(--gold-bright);
+}
+
+/* ===================================================== */
+/* CLOSING + FOOTER                                       */
+/* ===================================================== */
+.closing {
+  margin-top: 0.4in;
+  text-align: center;
+}
+.closing-quote {
+  font-family: 'Italiana', serif;
+  font-size: 26pt;
+  color: var(--soft-white);
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+.closing-quote em {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-weight: 500;
+  color: var(--gold-bright);
+  font-size: 1.1em;
+}
+
+.spacer { flex-grow: 1; min-height: 0.2in; }
+
+.footer {
+  margin-top: 0.35in;
+  padding-top: 0.25in;
+  border-top: 1px solid rgba(212, 166, 74, 0.4);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 0.4in;
+}
+.footer .org {
+  font-family: 'Italiana', serif;
+  font-size: 15pt;
+  color: var(--gold-bright);
+  letter-spacing: 0.08em;
+  line-height: 1.3;
+}
+.footer .org small {
+  display: block;
+  font-family: 'Inter', sans-serif;
+  font-size: 9pt;
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: rgba(251, 248, 239, 0.7);
+  margin-top: 0.06in;
+  text-transform: uppercase;
+}
+.footer .tagline {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 17pt;
+  color: var(--soft-white);
+  text-align: center;
+  white-space: nowrap;
+}
+.footer .contact {
+  text-align: right;
+  font-family: 'Inter', sans-serif;
+  font-size: 10pt;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(251, 248, 239, 0.85);
+  line-height: 1.7;
+}
+.footer .contact strong {
+  color: var(--gold-bright);
+  font-weight: 500;
+}
+
+/* === SCREEN PREVIEW === */
+@media screen {
+  body {
+    padding: 30px 0;
+    background: #0a0a14;
+  }
+  .poster {
+    transform: scale(0.32);
+    transform-origin: top center;
+    margin-bottom: -68%;
+    box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+  }
+}
+
+/* === PRINT === */
+@page { size: 24in 36in; margin: 0; }
+@media print {
+  body { background: #fff; }
+  .poster {
+    transform: none;
+    margin: 0;
+    box-shadow: none;
+    page-break-after: always;
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="poster">
+
+  <!-- Decorative bubbles -->
+  <div class="bubble b1"></div>
+  <div class="bubble b2"></div>
+  <div class="bubble b3"></div>
+  <div class="bubble b4"></div>
+  <div class="bubble b5"></div>
+  <div class="bubble b6"></div>
+  <div class="bubble b7"></div>
+  <div class="bubble b8"></div>
+
+  <div class="content">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+      <div class="left">
+        <div class="shield">A</div>
+        <div>APS Phoenix Chapter</div>
+      </div>
+      <div>Graduación · Becas · 2026</div>
+    </div>
+
+    <!-- ============ SECTION 1 — APOSTOLIC QUOTE ============ -->
+    <div class="quote-section">
+      <span class="corner-tr"></span>
+      <span class="corner-bl"></span>
+
+      <div class="quote-eyebrow">Palabras Apostólicas</div>
+      <div class="quote-eyebrow-divider">
+        <span class="line"></span>
+        <span class="star">✦</span>
+        <span class="line"></span>
+      </div>
+
+      <div class="quote-opening">«TENGO SED…»</div>
+
+      <div class="quote-body">
+        <p>¿quién de vosotros me dará de beber<br>de las aguas de vuestros triunfos?</p>
+        <p>¿cuándo festejaremos la graduación<br>de 100 o 200 doctorados en un solo año?</p>
+        <p>¿cuándo veré entre vosotros un Presidente<br>de la República o un Premio Nobel?</p>
+      </div>
+
+      <div class="quote-emphatic">¡TENÉIS TODAS LAS APTITUDES!</div>
+
+      <div class="quote-closing">
+        Sólo se requiere su actitud<br>
+        y entonces caerán los muros de Jericó,<br>
+        pues contáis todos vosotros con mi oración.
+      </div>
+
+      <div class="quote-attribution">
+        <span class="by">— Apóstol de Jesucristo</span>
+        <span class="name">Naasón Joaquín García</span>
+        <span class="date">15 de mayo, 2016</span>
+      </div>
+    </div>
+
+    <!-- ============ SECTION 2 — GALA HERO ============ -->
+    <div class="gala-section">
+      <div class="gala-eyebrow">An Evening to Remember</div>
+      <div class="gala-eyebrow-divider">
+        <span class="line"></span>
+        <span class="star">✦</span>
+        <span class="line"></span>
+      </div>
+
+      <div class="gala-title">
+        <span class="row1">An Ocean</span>
+        <span class="row2">of</span>
+        <span class="row3">Possibility</span>
+      </div>
+
+      <div class="gala-subtitle">Scholarship Gala · Cena de Becas</div>
+      <div class="gala-subtitle-2">A Night for Our Students</div>
+
+      <div class="ornament">
+        <span class="line"></span>
+        <span class="diamond"></span>
+        <span class="line"></span>
+      </div>
+    </div>
+
+    <!-- ============ SECTION 3 — TICKETS + BECADO ============ -->
+    <div class="middle-row">
+
+      <!-- LEFT: tickets -->
+      <div class="tickets-panel">
+        <span class="ctr-tr"></span>
+        <span class="ctr-bl"></span>
+
+        <div class="tickets-label">Tickets · Boletos</div>
+        <div class="tickets-heading">Get Your Tickets</div>
+
+        <div class="tickets-row">
+          <div>
+            <div class="tickets-url">tiny.cc/aps2026gala</div>
+            <div class="tickets-helper" style="margin-top:0.15in;">
+              Scan or visit the link to reserve your seat,
+              sponsor a table, or learn more.<br>
+              <em>Escanee el código o visite el enlace para reservar.</em>
+            </div>
+          </div>
+          <div class="qr-card">
+            <img src="tiny_cc_aps2026gala__1_.png" alt="QR code to tiny.cc/aps2026gala" />
+            <div class="qr-label">Scan Me</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: becado photo + testimonial -->
+      <div class="becado-panel">
+        <div class="becado-photo" style="background-image: url('becado_photo.jpg');"></div>
+        <div class="becado-quote">
+          “Gracias a la beca de APS Phoenix y al apoyo de mi comunidad,
+          hoy puedo continuar mis estudios. Esta oportunidad cambió mi vida
+          y la de mi familia.”
+          <span class="attr">— Becado APS Phoenix</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ============ SECTION 4 — PATROCINIO TIERS ============ -->
+    <div class="patrocinio-section">
+
+      <div class="section-banner">
+        <span class="icon">❖</span>
+        <div class="heading">PATROCINIO GRADUACIÓN 2026</div>
+        <div class="sub">
+          <strong>Asignación general de fondos:</strong><br>
+          Después de cubrir los gastos de graduación,<br>
+          el excedente se destina a becas estudiantiles.
+        </div>
+      </div>
+
+      <div class="tiers">
+
+        <!-- BRONZE -->
+        <div class="tier bronze">
+          <div class="tier-header">
+            <span class="name">BRONZE</span>
+            <span class="price">Libre</span>
+          </div>
+          <div class="tier-body">
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Exposición honorífica en Graduación</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Comprobante de Deducción de Impuestos</span></div>
+            <div class="tier-feat"><span class="check x">✕</span><span class="text">Asientos VIP</span></div>
+            <div class="tier-feat"><span class="check x">✕</span><span class="text">Logo en Pantalla</span></div>
+            <div class="tier-feat"><span class="check x">✕</span><span class="text">Participación Ceremonial</span></div>
+            <div class="tier-feat"><span class="check x">✕</span><span class="text">Mención en Redes Sociales</span></div>
+            <div class="tier-feat"><span class="check x">✕</span><span class="text">Consulta legal 30 min</span></div>
+            <div class="tier-feat italic"><span class="check x">✕</span><span class="text">Taller de negocios</span></div>
+          </div>
+          <div class="tier-point"></div>
+        </div>
+
+        <!-- PLATA -->
+        <div class="tier plata">
+          <div class="tier-header">
+            <span class="name">PLATA</span>
+            <span class="price">$500</span>
+          </div>
+          <div class="tier-body">
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Exposición honorífica en Graduación</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Comprobante de Deducción de Impuestos</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Asientos VIP (2)</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Logo en Pantalla</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Participación Ceremonial</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Mención en Redes Sociales</span></div>
+            <div class="tier-feat"><span class="check x">✕</span><span class="text">Consulta legal 30 min</span></div>
+            <div class="tier-feat italic"><span class="check">✓</span><span class="text">Taller de negocios</span></div>
+          </div>
+          <div class="tier-point"></div>
+          <div class="tier-badge">1 TALLER</div>
+        </div>
+
+        <!-- ORO -->
+        <div class="tier oro">
+          <div class="tier-header">
+            <span class="name">ORO</span>
+            <span class="price">$1,000</span>
+          </div>
+          <div class="tier-body">
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Exposición honorífica en Graduación</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Comprobante de Deducción de Impuestos</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Asientos VIP (4)</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Logo en Pantalla</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Participación Ceremonial</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Mención en Redes Sociales</span></div>
+            <div class="tier-feat"><span class="check x">✕</span><span class="text">Consulta legal 30 min</span></div>
+            <div class="tier-feat italic"><span class="check">✓</span><span class="text">Taller de negocios<span class="extra">Voto del tema otorgado</span></span></div>
+          </div>
+          <div class="tier-point"></div>
+          <div class="tier-badge">2 TALLERES</div>
+        </div>
+
+        <!-- PLATINO -->
+        <div class="tier platino">
+          <div class="tier-header">
+            <span class="name">PLATINO</span>
+            <span class="price">$1,500+</span>
+          </div>
+          <div class="tier-body">
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Exposición honorífica en Graduación</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Comprobante de Deducción de Impuestos</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Asientos VIP (6)</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Logo en Pantalla</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Participación Ceremonial</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Mención en Redes Sociales</span></div>
+            <div class="tier-feat"><span class="check">✓</span><span class="text">Consulta legal 30 min</span></div>
+            <div class="tier-feat italic"><span class="check">✓</span><span class="text">Taller de negocios<span class="extra">Doble voto + prioridad de horario</span></span></div>
+          </div>
+          <div class="tier-point"></div>
+          <div class="tier-badge">3 TALLERES</div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CLOSING -->
+    <div class="closing">
+      <div class="closing-quote">
+        Every ticket. Every gift. <em>Becomes a future.</em>
+      </div>
+    </div>
+
+    <div class="spacer"></div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+      <div class="org">
+        Association of Professionals &amp; Students
+        <small>Phoenix Chapter · 501(c)(3) · EIN 20-3472735</small>
+      </div>
+      <div class="tagline">My Profession at the Service of my Community</div>
+      <div class="contact">
+        <strong>(602) 935-4530</strong><br>
+        info@apsphoenix.org<br>
+        apsphoenix.org
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>
